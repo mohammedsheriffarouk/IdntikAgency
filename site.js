@@ -286,7 +286,7 @@ window.IDNTIK_CONFIG = {
   if (logos) {
     C.clients.forEach(function(c){
       var d = document.createElement('div'); d.className = 'logo';
-      if (c.logo) { var im = new Image(); im.src = c.logo; im.alt = c.name; im.loading='lazy'; d.appendChild(im); }
+      if (c.logo) { var im = new Image(); im.src = c.logo; im.alt = c.name; im.loading='lazy'; im.decoding = 'async'; d.appendChild(im); }
       else d.appendChild(tag(c.name));
       logos.appendChild(d);
     });
@@ -446,7 +446,7 @@ window.IDNTIK_CONFIG = {
     });
     C.team.forEach(function(m){
       var el = document.createElement('div'); el.className='member'; el.dataset.dept = m.dept;
-      var av = '<div class="avatar">' + (m.photo ? '<img src="'+esc(m.photo)+'" alt="'+esc(isPh(m.name)?m.role:m.name+' — '+m.role)+'" loading="lazy">' : '<div class="cube" aria-hidden="true"></div>') + '</div>';
+      var av = '<div class="avatar">' + (m.photo ? '<img src="'+esc(m.photo)+'"'+(/\.webp$/.test(m.photo)?' srcset="'+esc(m.photo.replace(/\.webp$/,'-400.webp'))+' 400w, '+esc(m.photo)+' 800w" sizes="(max-width:700px) 45vw, 240px"':'')+' alt="'+esc(isPh(m.name)?m.role:m.name+' — '+m.role)+'" width="800" height="1100" loading="lazy" decoding="async">' : '<div class="cube" aria-hidden="true"></div>') + '</div>';
       el.innerHTML = av + '<div class="m-name"></div><div class="m-role">'+esc(m.role)+'</div>';
       if (isPh(m.name)) $('.m-name', el).appendChild(tag(m.name)); else $('.m-name', el).textContent = m.name;
       team.appendChild(el);

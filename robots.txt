@@ -1,0 +1,5 @@
+# idntik.com
+User-agent: *
+Allow: /
+
+Sitemap: https://idntik.com/sitemap.xml
