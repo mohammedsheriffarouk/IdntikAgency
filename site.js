@@ -18,8 +18,8 @@ window.IDNTIK_CONFIG = {
   facebookUrl:    "https://www.facebook.com/IdntikAgency",
 
   /* Tally forms — paste each form's share link (https://tally.so/r/xxxx) */
-  tallyInternUrl:        "[ADD_TALLY_INTERN]",          // Careers · Internship application
-  tallyHiringUrl:        "[ADD_TALLY_HIRING]",          // Careers · Job application
+  tallyInternUrl:        "https://tally.so/r/laRQGk",          // Careers · Internship application
+  tallyHiringUrl:        "https://tally.so/r/Nq0kaB",          // Careers · Job application
   tallyIdentityBriefUrl: "https://tally.so/r/KpMv98",  // Contact · Brand identity brief
   tallyNamingBriefUrl:   "https://tally.so/r/2jr2Kj",   // Contact · Naming brief
   tallySocialBriefUrl:   "https://tally.so/r/YjZJjq",   // Contact · Social media brief
