@@ -682,3 +682,7 @@ html,body{overflow-x:clip}
 
 /* SEO: visually hidden headings that keep the outline in order */
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* three briefs on Contact */
+.tforms.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1000px){.tforms.three{grid-template-columns:1fr}}

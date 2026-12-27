@@ -20,8 +20,9 @@ window.IDNTIK_CONFIG = {
   /* Tally forms — paste each form's share link (https://tally.so/r/xxxx) */
   tallyInternUrl:        "[ADD_TALLY_INTERN]",          // Careers · Internship application
   tallyHiringUrl:        "[ADD_TALLY_HIRING]",          // Careers · Job application
-  tallyIntakeUrl:        "[ADD_TALLY_INTAKE]",          // Contact · Idntik intake form
-  tallyBrandingBriefUrl: "[ADD_TALLY_BRANDING_BRIEF]",  // Contact · Branding brief
+  tallyIdentityBriefUrl: "https://tally.so/r/KpMv98",  // Contact · Brand identity brief
+  tallyNamingBriefUrl:   "https://tally.so/r/2jr2Kj",   // Contact · Naming brief
+  tallySocialBriefUrl:   "https://tally.so/r/YjZJjq",   // Contact · Social media brief
 
   /* Home · "With who" — only clients who agreed. logo = path to transparent SVG/PNG */
   clients: [
@@ -223,9 +224,12 @@ window.IDNTIK_CONFIG = {
   /* links & text slots */
   $$('[data-link]').forEach(function(a){
     var v = C[a.getAttribute('data-link')];
+    if (isPh(v) && a.classList.contains('tform')) { a.hidden = true; return; }
     if (isPh(v)) { if (a.hasAttribute('data-tag')) { a.appendChild(document.createTextNode(' ')); a.appendChild(tag(v)); } a.addEventListener('click', function(e){ e.preventDefault(); }); return; }
     a.href = v; a.target = '_blank'; a.rel = 'noopener';
   });
+  /* a forms section with no live form stays hidden */
+  $$('.tforms').forEach(function(g){ if (!$$('.tform:not([hidden])', g).length) { var sec = g.closest('section'); if (sec) sec.hidden = true; } });
   $$('[data-text]').forEach(function(el){
     var k = el.getAttribute('data-text'), v = C[k];
     if (isPh(v)) el.appendChild(tag(v)); else el.textContent = (k==='whatsappNumber' ? '+' : '') + v;
